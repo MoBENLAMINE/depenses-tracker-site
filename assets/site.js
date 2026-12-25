@@ -92,7 +92,9 @@
       else if (SHEETS.has(n) && !SHEETS.has(this.now)) this.back.push(this.now);
       if (reset) this.back = [];
       if (n === this.now && this.scr.firstElementChild) return;
+      const turn = this.turn = (this.turn || 0) + 1;
       let h; try { h = await screen(n); } catch { return this.say('Cet écran se charge avec internet.'); }
+      if (turn !== this.turn) return; /* un autre écran a été demandé entre-temps */
       const focus = this.scr.contains(document.activeElement), wasSheet = SHEETS.has(this.now);
       this.now = n; this.snack.classList.remove('on');
       this.scr.innerHTML = h; this.scr.classList.remove('in', 'up'); void this.scr.offsetWidth;
