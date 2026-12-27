@@ -154,8 +154,12 @@
     $$('[data-per]').forEach(x => x.setAttribute('aria-pressed', x === b)); const y = b.dataset.per === 'y';
     $('[data-price]').textContent = y ? '99,99' : '14,99'; $('[data-perline]').textContent = y ? 'Par an, soit 8,33 MAD par mois' : 'Par mois, sans engagement';
   }));
-  /* même date que dans l'app : Premium acheté avant 2027 garde Premium+ à vie */
-  if (Date.now() < Date.UTC(2027, 0, 1)) { $('#promo').hidden = false; $('[data-gift]').lastChild.textContent = 'Premium+ à vie si tu achètes avant 2027'; $('[data-gift2]').lastChild.textContent = 'Inclus dans Premium+, offert à vie si tu achètes Premium avant 2027.'; }
+  /* même date que dans l'app : l'offre à vie s'arrête le 1er janvier 2027, puis 3 mois offerts */
+  if (Date.now() < Date.UTC(2027, 0, 1)) $('#promo').hidden = false;
+  else {
+    $('[data-gift]').lastChild.textContent = "3 mois de Premium+ offerts, rien n'est débité à la fin";
+    $('[data-gift2]').lastChild.textContent = 'Inclus dans Premium+, offert trois mois avec Premium.';
+  }
 
   /* ---- barre du haut et bouton du bas ---- */
   const top = $('.top'), cta = $('.mcta'), end = $('.end'), badge = $('.hero .play');
