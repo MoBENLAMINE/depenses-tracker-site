@@ -89,7 +89,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   <div class="phone" id="chat" data-start="q-compare" role="group" aria-label="L'assistant de l'app"><div class="body"><div class="glass"><div class="stat"><span>14:20</span></div><div class="scr"></div><div class="snack" role="status"></div></div></div></div>
 </div></section>
 
-<section class="day" id="fonctions"><div class="wrap">
+<section class="day screen" id="fonctions"><div class="wrap">
   <header><h2>Le matin, tu sais combien tu peux dépenser.</h2><p class="lead">Un seul chiffre, calculé à partir de tes budgets et de ce que tu as déjà dépensé aujourd'hui.</p></header>
   <div class="acts">
     <div class="act act-1"><h3>D'où vient ce chiffre</h3>
@@ -99,44 +99,50 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
       <div class="ui bill" id="bill"><div class="r"><span class="ava"><i class="ion" aria-hidden="true">&#62230;</i></span><div><b>Redal</b><span>Dans 4 jours</span></div><div class="m num">320 MAD</div></div>
       <div class="slide"><div class="trail"></div><div class="t">Glisse pour payer</div><button type="button" aria-label="Marquer Redal comme payé"><i class="ion" aria-hidden="true">&#62011;</i></button></div><p class="st" role="status">Glisser note le paiement dans l'app. Rien n'est débité.</p></div>
     </div>
+  </div>
+</div></section>
+
+<section class="day screen" id="quotidien-2"><div class="wrap">
+  <div class="acts">
     <div class="act act-3" id="recu"><h3>Le ticket se lit tout seul</h3><p>Tu prends la photo, l'app remplit le montant, le marchand et la date. La photo ne quitte pas le téléphone.</p></div>
     <div class="act act-4"><div class="scan ok" id="scan"><div class="tick" aria-hidden="true"><div class="c">MARJANE</div><div class="c">17/12/2026 18:42</div><br><div><span>LAIT x2</span><span>14,00</span></div><div><span>PAIN</span><span>9,50</span></div><div><span>POULET</span><span>66,00</span></div><div><span>FRUITS</span><span>58,50</span></div><div><span>LESSIVE</span><span>62,00</span></div><div class="T"><span>TOTAL</span><span>210,00</span></div><i class="beam"></i></div>
       <div class="read"><dl class="num"><div><dt>Montant</dt><dd>210,00 MAD</dd></div><div><dt>Marchand</dt><dd>Marjane</dd></div><div><dt>Date</dt><dd>17 déc. 2026</dd></div><div><dt>Catégorie</dt><dd>Alimentation</dd></div></dl><button class="btn btn-o" type="button"><i class="ion" aria-hidden="true">&#62810;</i>Scanner le ticket</button></div></div>
     </div>
-  </div></div>
-
-  <div class="shelf"><div class="wrap"><h2>Tout le reste, au même endroit.</h2></div>
-    <ul tabindex="0" aria-label="Écrans de l'app">
-      <li><div class="phone" data-still="up"></div><h3>À venir</h3><p>Tes factures jusqu'au salaire, et ce qu'il restera après.</p></li>
-      <li><div class="phone" data-still="bud"></div><h3>Budgets</h3><p>Une enveloppe par catégorie, avec ce qu'il reste par jour.</p></li>
-      <li><div class="phone" data-still="ana"></div><h3>Analyses</h3><p>Ce qui entre, ce qui sort, et ce que tu gardes vraiment.</p></li>
-      <li><div class="phone" data-still="jours"></div><h3>Jours</h3><p>Le mois d'un coup d'œil, jour par jour.</p></li>
-      <li><div class="phone" data-still="cat"></div><h3>Catégories</h3><p>Ce qui a changé par rapport au mois dernier, à la même date.</p></li>
-      <li><div class="phone" data-still="ops"></div><h3>Opérations</h3><p>Tout ton historique, avec la recherche.</p></li>
-    </ul>
   </div>
+</div></section>
 
-  <div class="wrap">
-    <ul class="idx">
-      <li><b>Dépenses récurrentes et rappels</b><i class="dot"></i><span>Gratuit</span></li>
-      <li><b>Dettes et prêts</b><i class="dot"></i><span>Gratuit</span></li>
-      <li><b>Étiquettes et calendrier</b><i class="dot"></i><span>Gratuit</span></li>
-      <li><b>Plusieurs devises</b><i class="dot"></i><span>Gratuit</span></li>
-      <li><b>Widget d'écran d'accueil</b><i class="dot"></i><span>Gratuit</span></li>
-      <li><b>Montants cachés en public</b><i class="dot"></i><span>Gratuit</span></li>
-      <li><b>Verrou par empreinte</b><i class="dot"></i><span>Gratuit</span></li>
-      <li><b>Corbeille</b><i class="dot"></i><span>Gratuit</span></li>
-      <li><b>Objectifs d'épargne</b><i class="dot"></i><span>1 gratuit</span></li>
-      <li><b>Suggestion de catégorie</b><i class="dot"></i><span class="g">Premium</span></li>
-      <li><b>Rapports PDF et Excel</b><i class="dot"></i><span class="g">Premium</span></li>
-      <li><b>Copies chiffrées et Google Drive</b><i class="dot"></i><span class="g">Premium</span></li>
-      <li><b>Virements entre comptes</b><i class="dot"></i><span class="g">Premium</span></li>
-      <li><b>Repères sur tes habitudes</b><i class="dot"></i><span class="g">Premium</span></li>
-      <li><b>Questions, dictée et prévisions</b><i class="dot"></i><span class="v">Premium+</span></li>
-      <li><b>Bilan écrit chaque mois</b><i class="dot"></i><span class="v">Premium+</span></li>
-    </ul>
-  </div>
+<section class="shelf screen" id="ecrans">
+  <div class="wrap"><h2>Tout le reste, au même endroit.</h2></div>
+  <ul tabindex="0" aria-label="Écrans de l'app">
+    <li><div class="phone" data-still="up"></div><h3>À venir</h3><p>Tes factures jusqu'au salaire, et ce qu'il restera après.</p></li>
+    <li><div class="phone" data-still="bud"></div><h3>Budgets</h3><p>Une enveloppe par catégorie, avec ce qu'il reste par jour.</p></li>
+    <li><div class="phone" data-still="ana"></div><h3>Analyses</h3><p>Ce qui entre, ce qui sort, et ce que tu gardes vraiment.</p></li>
+    <li><div class="phone" data-still="jours"></div><h3>Jours</h3><p>Le mois d'un coup d'œil, jour par jour.</p></li>
+    <li><div class="phone" data-still="cat"></div><h3>Catégories</h3><p>Ce qui a changé par rapport au mois dernier, à la même date.</p></li>
+    <li><div class="phone" data-still="ops"></div><h3>Opérations</h3><p>Tout ton historique, avec la recherche.</p></li>
+  </ul>
 </section>
+
+<section class="idx-screen screen" id="liste-fonctions"><div class="wrap">
+  <ul class="idx">
+    <li><b>Dépenses récurrentes et rappels</b><i class="dot"></i><span>Gratuit</span></li>
+    <li><b>Dettes et prêts</b><i class="dot"></i><span>Gratuit</span></li>
+    <li><b>Étiquettes et calendrier</b><i class="dot"></i><span>Gratuit</span></li>
+    <li><b>Plusieurs devises</b><i class="dot"></i><span>Gratuit</span></li>
+    <li><b>Widget d'écran d'accueil</b><i class="dot"></i><span>Gratuit</span></li>
+    <li><b>Montants cachés en public</b><i class="dot"></i><span>Gratuit</span></li>
+    <li><b>Verrou par empreinte</b><i class="dot"></i><span>Gratuit</span></li>
+    <li><b>Corbeille</b><i class="dot"></i><span>Gratuit</span></li>
+    <li><b>Objectifs d'épargne</b><i class="dot"></i><span>1 gratuit</span></li>
+    <li><b>Suggestion de catégorie</b><i class="dot"></i><span class="g">Premium</span></li>
+    <li><b>Rapports PDF et Excel</b><i class="dot"></i><span class="g">Premium</span></li>
+    <li><b>Copies chiffrées et Google Drive</b><i class="dot"></i><span class="g">Premium</span></li>
+    <li><b>Virements entre comptes</b><i class="dot"></i><span class="g">Premium</span></li>
+    <li><b>Repères sur tes habitudes</b><i class="dot"></i><span class="g">Premium</span></li>
+    <li><b>Questions, dictée et prévisions</b><i class="dot"></i><span class="v">Premium+</span></li>
+    <li><b>Bilan écrit chaque mois</b><i class="dot"></i><span class="v">Premium+</span></li>
+  </ul>
+</div></section>
 
 <section class="peau" id="pourquoi"><div class="wrap">
   <div><h2>Treize couleurs, trois thèmes, quatre papiers.</h2><p class="lead">Ici, change la peau de tout le site. Dans l'app, elle suit partout : l'accueil, les graphiques, même le grain du papier. Le thème sombre est gratuit. Les couleurs, le noir pur et les papiers sont dans Premium.</p></div>
