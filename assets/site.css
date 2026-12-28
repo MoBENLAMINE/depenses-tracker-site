@@ -236,3 +236,54 @@ html.peau-go::view-transition-new(root){animation:peau .62s cubic-bezier(.3,.1,.
 #skin .sws{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center}
 @media (max-width:480px){.rail .sws,.ctl .sws{display:grid;grid-template-columns:repeat(7,44px);justify-content:space-between;margin:0;gap:6px 0}.ctl .sw{width:44px;height:44px}.ctl .sw::before{width:34px;height:34px}}
 @media (max-width:350px){.rail .sws,.ctl .sws,#skin .sws{grid-template-columns:repeat(6,44px)}}
+
+/* ---- plein écran : un cran de molette = un écran ---- */
+:root{--head:72px}
+@media (max-width:860px){:root{--head:64px}}
+html{scroll-padding-top:var(--head)}
+
+.screen{
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  min-height:calc(100vh - var(--head));
+  min-height:calc(100svh - var(--head));
+  padding:clamp(24px,4vh,56px) 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+@media (min-width:861px) and (pointer:fine){
+  html{scroll-snap-type:y mandatory}
+}
+
+.screen.shelf{margin-top:0}
+.screen .acts{margin-top:clamp(24px,4vh,48px)}
+.screen .idx{margin-top:0}
+
+.plans-screen .plans{margin-top:0}
+.plans-screen .plan{padding:22px;gap:14px}
+.plans-screen .plan li{padding:5px 0 5px 28px;font-size:15.5px}
+
+.shelf.screen ul{margin-top:24px;padding-bottom:16px}
+.shelf.screen .phone{--k:.52}
+
+.end.screen{padding:clamp(40px,6vh,80px) 0 24px}
+.end footer{padding:32px 0 0;color:rgba(255,255,255,.78)}
+.end footer a{color:#fff}
+.end footer .legal{color:rgba(255,255,255,.65)}
+
+@media(max-height:900px){
+  .hero .phone{--k:.74}
+  .ai .phone{--k:.70}
+  .shelf.screen .phone{--k:.48}
+}
+@media(max-height:800px){
+  .hero .phone{--k:.66}
+  .ai .phone{--k:.62}
+  .shelf.screen .phone{--k:.44}
+}
+@media(max-height:700px){
+  .hero .phone{--k:.58}
+  .ai .phone{--k:.54}
+  .shelf.screen .phone{--k:.38}
+}
