@@ -169,3 +169,127 @@
   }); [badge, end].forEach(e => io.observe(e));
   addEventListener('scroll', () => top.classList.toggle('on', scrollY > 8), { passive: true });
 })();
+
+/* Un geste vertical = une section, sans bloquer les contenus longs. */
+(() => {
+  'use strict';
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const selector = '.hero,.ai,.day,.peau,.prix,.qui,.faq,.priv,.end';
+  const sections = [...document.querySelectorAll(selector)];
+  if (!sections.length) return;
+
+  const headerHeight = () =>
+    document.querySelector('header.top')?.getBoundingClientRect().height || 0;
+  const position = el =>
+    Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - headerHeight()));
+  const eligible = el =>
+    el.getBoundingClientRect().height <= innerHeight - headerHeight() + 3 &&
+    !el.matches('[data-scroll]');
+
+  function refresh() {
+    sections.forEach(el =>
+      el.classList.toggle('page-snap-target', !reduced.matches && eligible(el))
+    );
+  }
+
+  function internalScroller(target, direction) {
+    for (let el = target; el instanceof Element && el !== document.body; el = el.parentElement) {
+      if (el.matches('input,textarea,select,[contenteditable],[role="slider"],.phone,[data-scroll]')) {
+        return true;
+      }
+      const style = getComputedStyle(el);
+      if (/auto|scroll/.test(style.overflowY) && el.scrollHeight > el.clientHeight + 2) {
+        if (direction > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 2) return true;
+        if (direction < 0 && el.scrollTop > 2) return true;
+      }
+    }
+    return false;
+  }
+
+  let lockedUntil = 0, wheelTotal = 0, lastWheel = 0;
+  function advance(direction) {
+    if (reduced.matches || performance.now() < lockedUntil) return false;
+    refresh();
+
+    const y = scrollY;
+    const tolerance = 4;
+    const current = sections.findIndex((el, index) => {
+      const here = position(el);
+      const next = sections[index + 1];
+      return y >= here - tolerance && (!next || y < position(next) - tolerance);
+    });
+
+    let destination;
+    if (direction > 0) {
+      const next = sections[current + 1];
+      if (!next || !eligible(next)) return false;
+      destination = position(next);
+    } else {
+      const here = sections[current];
+      if (!here) return false;
+      if (y > position(here) + tolerance) {
+        if (!eligible(here)) return false;
+        destination = position(here);
+      } else {
+        const previous = sections[current - 1];
+        if (!previous || !eligible(previous)) return false;
+        destination = position(previous);
+      }
+    }
+
+    if (Math.abs(destination - y) < tolerance) return false;
+    lockedUntil = performance.now() + 650;
+    window.scrollTo({ top: destination, behavior: 'instant' });
+    return true;
+  }
+
+  addEventListener('wheel', e => {
+    if (reduced.matches || e.ctrlKey || !e.deltaY ||
+        Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const direction = Math.sign(e.deltaY);
+    if (internalScroller(e.target, direction)) return;
+
+    const now = performance.now();
+    if (now - lastWheel > 260 || Math.sign(wheelTotal) !== direction) wheelTotal = 0;
+    lastWheel = now;
+    wheelTotal += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+
+    if (now < lockedUntil) {
+      e.preventDefault();
+      return;
+    }
+    if (Math.abs(wheelTotal) < 14) return;
+    wheelTotal = 0;
+    if (advance(direction)) e.preventDefault();
+  }, { passive: false });
+
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
+        e.target.closest('input,textarea,select,button,[contenteditable],[role="slider"],.phone,[data-scroll]')) return;
+    const direction =
+      ['PageDown', 'ArrowDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey) ? 1 :
+      ['PageUp', 'ArrowUp'].includes(e.key) || (e.key === ' ' && e.shiftKey) ? -1 : 0;
+    if (direction && advance(direction)) e.preventDefault();
+  });
+
+  let touchY = null, touchX = null;
+  addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    touchY = e.touches[0].clientY;
+    touchX = e.touches[0].clientX;
+  }, { passive: true });
+  addEventListener('touchend', e => {
+    if (touchY === null || !e.changedTouches.length) return;
+    const dy = touchY - e.changedTouches[0].clientY;
+    const dx = touchX - e.changedTouches[0].clientX;
+    touchY = touchX = null;
+    /* Touch stays native: cancelling only touchend cannot undo an already-scrolled swipe. */
+    if (Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.4) refresh();
+  }, { passive: true });
+
+  addEventListener('resize', refresh, { passive: true });
+  reduced.addEventListener('change', refresh);
+  new ResizeObserver(refresh).observe(document.body);
+  refresh();
+})();
