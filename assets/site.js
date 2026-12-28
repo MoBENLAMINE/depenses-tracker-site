@@ -169,70 +169,56 @@
   }); [badge, end].forEach(e => io.observe(e));
   addEventListener('scroll', () => top.classList.toggle('on', scrollY > 8), { passive: true });
 
-  /* ---- un cran de molette = un écran (desktop) ---- */
+  /* ---- navigation par section au scroll (1 cran = 1 section, instantané) ---- */
   (() => {
-    const screens = $$('main > section');
-    if (screens.length < 2) return;
+    const sections = $$('.snap-section');
+    if (!sections.length) return;
 
-    const headPx = () => {
-      const v = parseFloat(getComputedStyle(root).getPropertyValue('--head'));
-      return isFinite(v) && v > 0 ? v : 72;
-    };
-    const snapMQ = matchMedia('(min-width:861px) and (pointer:fine)');
-    let lock = false, lockTimer = 0;
+    let locked = false;
+    const LOCK_MS = 420;
+    const headerOffset = () => top ? top.offsetHeight : 0;
 
-    const inScroller = (el, dy) => {
-      for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
-        if (!(n instanceof Element)) continue;
-        const cs = getComputedStyle(n);
-        if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && n.scrollHeight > n.clientHeight + 4) {
-          if (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 4 : n.scrollTop > 4) return true;
-        }
-      }
-      return false;
-    };
-
-    const idxNow = () => {
-      const y = headPx() + 4;
-      for (let i = 0; i < screens.length; i++) {
-        const r = screens[i].getBoundingClientRect();
-        if (r.top <= y && r.bottom > y) return i;
-      }
-      let best = 0, bd = Infinity;
-      screens.forEach((s, i) => {
-        const d = Math.abs(s.getBoundingClientRect().top - headPx());
-        if (d < bd) { bd = d; best = i; }
+    const closestIndex = () => {
+      const y = scrollY + headerOffset();
+      let best = 0, min = Infinity;
+      sections.forEach((sec, i) => {
+        const diff = Math.abs(sec.offsetTop - y);
+        if (diff < min) { min = diff; best = i; }
       });
       return best;
     };
 
+    const jumpTo = i => {
+      if (i < 0 || i >= sections.length) return;
+      const targetY = i === 0 ? 0 : Math.max(0, sections[i].offsetTop - headerOffset());
+      scrollTo({ top: targetY, behavior: 'instant' });
+    };
+
     addEventListener('wheel', e => {
-      if (!snapMQ.matches || e.ctrlKey || e.shiftKey) return;
-      if (e.target.closest && e.target.closest('#skin')) return;
-
-      /* Firefox renvoie deltaMode=1 (lignes) ; certains pilotes deltaMode=2 (pages) */
-      const mul = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
-      const dy = e.deltaY * mul;
-      if (!dy) return;
-
-      if (inScroller(e.target, dy)) return;
-
-      const i = idxNow();
-      const r = screens[i].getBoundingClientRect();
-      const avail = innerHeight - headPx();
-      if (r.height > avail + 2) return; /* section plus haute que l'écran → scroll normal */
-
-      const next = i + (dy > 0 ? 1 : -1);
-      if (next < 0 || next >= screens.length) return;
+      // Laisse le scroll normal à l'intérieur du téléphone interactif ou de l'étagère d'écrans
+      if (e.target.closest('[data-scroll], .shelf ul, #skin')) return;
+      if (Math.abs(e.deltaY) < 10) return;
 
       e.preventDefault();
-      if (lock) return;
-      lock = true;
-      clearTimeout(lockTimer);
-      lockTimer = setTimeout(() => { lock = false; }, 720);
+      if (locked) return;
+      locked = true;
 
-      const top = screens[next].getBoundingClientRect().top + scrollY - headPx();
-      scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+      const idx = closestIndex();
+      if (e.deltaY > 0 && idx < sections.length - 1) jumpTo(idx + 1);
+      else if (e.deltaY < 0 && idx > 0) jumpTo(idx - 1);
+
+      setTimeout(() => { locked = false; }, LOCK_MS);
     }, { passive: false });
+
+    addEventListener('keydown', e => {
+      if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        jumpTo(Math.min(closestIndex() + 1, sections.length - 1));
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        jumpTo(Math.max(closestIndex() - 1, 0));
+      }
+    });
   })();
 })();
