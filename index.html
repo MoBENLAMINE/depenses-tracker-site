@@ -28,6 +28,8 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
 <link rel="preload" href="assets/fonts/ionicons-sous-ensemble.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/ecrans.css">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/ecrans-data.js" defer></script>
+<script src="assets/themes-data.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Dépenses Tracker","operatingSystem":"Android","applicationCategory":"FinanceApplication","inLanguage":"fr","url":"https://mobenlamine.github.io/depenses-tracker-site/","installUrl":"https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker","image":"https://mobenlamine.github.io/depenses-tracker-site/assets/icon.png","description":"Suivi des dépenses en dirhams avec budgets et assistant, 100 % dans le téléphone.","offers":[{"@type":"Offer","name":"Gratuit","price":"0","priceCurrency":"MAD"},{"@type":"Offer","name":"Premium, achat unique","price":"79.99","priceCurrency":"MAD"},{"@type":"Offer","name":"Premium+, par mois","price":"14.99","priceCurrency":"MAD"},{"@type":"Offer","name":"Premium+, par an","price":"99.99","priceCurrency":"MAD"}]}
@@ -36,10 +38,11 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
 <body id="top">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="38" height="38">Dépenses Tracker</a>
-  <nav aria-label="Sections"><a href="#essayer">L'assistant</a><a href="#fonctions">Au quotidien</a><a href="#confidentialite">Vie privée</a><a href="#tarifs">Prix</a></nav>
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="42" height="42"><span><strong>Dépenses Tracker</strong><small>Ton budget, en clair.</small></span></a>
+  <nav class="top-nav" aria-label="Toutes les sections"><a href="#accueil">Accueil</a><a href="#essayer">Assistant</a><a href="#fonctions">Budget</a><a href="#tickets">Tickets</a><a href="#ecrans">Écrans</a><a href="#pourquoi">Thèmes</a><a href="#confidentialite">Vie privée</a><a href="#tarifs">Prix</a><a href="#faq">FAQ</a><a href="#fin">Télécharger</a></nav>
+  <details class="section-menu"><summary>Sections <i class="ion" aria-hidden="true">&#62002;</i></summary><div class="section-menu-list"><a href="#accueil">Accueil</a><a href="#essayer">Assistant</a><a href="#fonctions">Budget</a><a href="#tickets">Tickets</a><a href="#ecrans">Écrans</a><a href="#pourquoi">Thèmes et apparence</a><a href="#confidentialite">Vie privée</a><a href="#tarifs">Prix</a><a href="#faq">FAQ</a><a href="#fin">Télécharger</a></div></details>
   <button class="skinbtn" type="button" popovertarget="skin" aria-label="Couleur et thème du site"><i class="ion" aria-hidden="true">&#62078;</i></button>
-  <a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker">Installer</a>
+  <a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker"><svg class="play-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M24 7 C15 2 9 8 9 18 V82 C9 93 16 98 25 93 L88 58 C97 53 97 47 88 42 Z"/><path d="M24 7 L53 50 L70 29 M24 93 L53 50 L70 71"/></svg><span>Installer</span></a>
 </div></header>
 
 <div id="skin" popover aria-labelledby="skin-t">
@@ -50,7 +53,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
 </div>
 
 <main id="main">
-<section class="hero snap-section"><div class="wrap">
+<section class="hero" id="accueil"><div class="wrap">
   <div>
     <h1>Demande à ton argent où il va.</h1>
     <p class="lead">Dépenses Tracker suit tes dépenses en dirhams et te répond avec tes vrais chiffres. Tout se passe dans ton téléphone, même sans internet.</p>
@@ -64,7 +67,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   </div>
 </div></section>
 
-<section class="ai snap-section" id="essayer"><div class="wrap">
+<section class="ai" id="essayer"><div class="wrap">
   <div>
     <h2>Une question, une réponse, tes chiffres.</h2>
     <p class="lead">L'assistant lit tes comptes, fait le calcul et te montre d'où il vient. Il n'invente pas de montant et n'envoie rien ailleurs.</p>
@@ -89,68 +92,64 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   <div class="phone" id="chat" data-start="q-compare" role="group" aria-label="L'assistant de l'app"><div class="body"><div class="glass"><div class="stat"><span>14:20</span></div><div class="scr"></div><div class="snack" role="status"></div></div></div></div>
 </div></section>
 
-<section class="day snap-section" id="fonctions"><div class="wrap">
-  <header><h2>Le matin, tu sais combien tu peux dépenser.</h2><p class="lead">Un seul chiffre, calculé à partir de tes budgets et de ce que tu as déjà dépensé aujourd'hui.</p></header>
-  <div class="acts">
+<section class="day day-budget" id="fonctions" aria-labelledby="day-title"><div class="wrap">
+  <header><h2 id="day-title">Le matin, tu sais combien tu peux dépenser.</h2><p class="lead">Un seul chiffre, calculé à partir de tes budgets et de ce que tu as déjà dépensé aujourd'hui.</p></header>
+  <div class="acts acts-budget">
     <div class="act act-1"><h3>D'où vient ce chiffre</h3>
       <dl class="ui calc num"><div><dt>Reste de tes budgets ce matin</dt><i class="dot"></i><dd>2.083</dd></div><div><dt>Partagé sur les 14 jours qui restent</dt><i class="dot"></i><dd>148</dd></div><div><dt>Déjà dépensé aujourd'hui</dt><i class="dot"></i><dd>− 64</dd></div><div class="tot"><dt>Encore aujourd'hui</dt><i class="dot" style="border:0"></i><dd>84 <small>MAD</small></dd></div></dl>
     </div>
     <div class="act act-2"><h3>Les factures, avant qu'elles tombent</h3><p>L'app te prévient avant l'échéance. Quand c'est payé, tu glisses.</p>
-      <div class="ui bill" id="bill"><div class="r"><span class="ava"><i class="ion" aria-hidden="true">&#62230;</i></span><div><b>Redal</b><span>Dans 4 jours</span></div><div class="m num">320 MAD</div></div>
+      <div class="ui bill" id="bill"><div class="r"><span class="ava"><i class="ion" aria-hidden="true">&#62230;</i></span><div><b>Redal</b><span class="bill-due">Dans 4 jours</span><span class="bill-stamp" aria-hidden="true">R&#201;GL&#201;E</span></div><div class="m num">320 MAD</div></div>
       <div class="slide"><div class="trail"></div><div class="t">Glisse pour payer</div><button type="button" aria-label="Marquer Redal comme payé"><i class="ion" aria-hidden="true">&#62011;</i></button></div><p class="st" role="status">Glisser note le paiement dans l'app. Rien n'est débité.</p></div>
     </div>
-    <div class="act act-3" id="recu"><h3>Le ticket se lit tout seul</h3><p>Tu prends la photo, l'app remplit le montant, le marchand et la date. La photo ne quitte pas le téléphone.</p></div>
-    <div class="act act-4"><div class="scan ok" id="scan"><div class="tick" aria-hidden="true"><div class="c">MARJANE</div><div class="c">17/12/2026 18:42</div><br><div><span>LAIT x2</span><span>14,00</span></div><div><span>PAIN</span><span>9,50</span></div><div><span>POULET</span><span>66,00</span></div><div><span>FRUITS</span><span>58,50</span></div><div><span>LESSIVE</span><span>62,00</span></div><div class="T"><span>TOTAL</span><span>210,00</span></div><i class="beam"></i></div>
+  </div>
+</div></section>
+
+<section class="day day-ticket" id="tickets" aria-labelledby="ticket-title"><div class="wrap">
+  <header><p class="eyebrow">LECTURE DE TICKET</p><h2 id="ticket-title">Le ticket se lit tout seul.</h2><p class="lead">Tu prends la photo. L'app remplit le montant, le marchand et la date. La photo ne quitte pas le téléphone.</p>
+    <ol class="ticket-steps"><li><span>01</span><div><b>Tu prends la photo</b><small>Le ticket reste sur ton téléphone.</small></div></li><li><span>02</span><div><b>L'app lit les informations</b><small>Montant, marchand et date.</small></div></li><li><span>03</span><div><b>Tu vérifies et tu valides</b><small>Tu gardes la main sur l'opération.</small></div></li></ol>
+  </header>
+  <div class="ticket-demo">
+    <div class="scan ok" id="scan"><div class="tick" aria-hidden="true"><div class="c">MARJANE</div><div class="c">17/12/2026 18:42</div><br><div><span>LAIT x2</span><span>14,00</span></div><div><span>PAIN</span><span>9,50</span></div><div><span>POULET</span><span>66,00</span></div><div><span>FRUITS</span><span>58,50</span></div><div><span>LESSIVE</span><span>62,00</span></div><div class="T"><span>TOTAL</span><span>210,00</span></div><i class="beam"></i></div>
       <div class="read"><dl class="num"><div><dt>Montant</dt><dd>210,00 MAD</dd></div><div><dt>Marchand</dt><dd>Marjane</dd></div><div><dt>Date</dt><dd>17 déc. 2026</dd></div><div><dt>Catégorie</dt><dd>Alimentation</dd></div></dl><button class="btn btn-o" type="button"><i class="ion" aria-hidden="true">&#62810;</i>Scanner le ticket</button></div></div>
-    </div>
   </div>
 </div></section>
 
-<section class="shelf-sec snap-section" id="ecrans">
-  <div class="shelf"><div class="wrap"><h2>Tout le reste, au même endroit.</h2></div>
-    <ul tabindex="0" aria-label="Écrans de l'app">
-      <li><div class="phone" data-still="up"></div><h3>À venir</h3><p>Tes factures jusqu'au salaire, et ce qu'il restera après.</p></li>
-      <li><div class="phone" data-still="bud"></div><h3>Budgets</h3><p>Une enveloppe par catégorie, avec ce qu'il reste par jour.</p></li>
-      <li><div class="phone" data-still="ana"></div><h3>Analyses</h3><p>Ce qui entre, ce qui sort, et ce que tu gardes vraiment.</p></li>
-      <li><div class="phone" data-still="jours"></div><h3>Jours</h3><p>Le mois d'un coup d'œil, jour par jour.</p></li>
-      <li><div class="phone" data-still="cat"></div><h3>Catégories</h3><p>Ce qui a changé par rapport au mois dernier, à la même date.</p></li>
-      <li><div class="phone" data-still="ops"></div><h3>Opérations</h3><p>Tout ton historique, avec la recherche.</p></li>
+<section class="shelf-panel" id="ecrans" aria-labelledby="shelf-title"><div class="shelf"><div class="wrap"><h2 id="shelf-title">Tout le reste, au même endroit.</h2></div>
+    <ul tabindex="0" data-horizontal-gallery aria-label="Écrans de l'app. Fais défiler horizontalement pour voir chaque écran.">
+      <li><div class="phone" data-still="up"></div><h3>À venir</h3><p>Retrouve tes prochaines factures et entrées d’argent, classées de la plus proche à la plus lointaine. Marque une échéance comme payée ou reçue, ajuste le montant réel, ou enregistre un paiement partiel : le reste dû reste visible. Tu peux aussi écarter une échéance qui ne sera pas réglée et ouvrir son détail.</p></li>
+      <li><div class="phone" data-still="bud"></div><h3>Budgets</h3><p>Fixe un plafond mensuel par catégorie et suis tes dépenses à mesure qu’elles avancent. Chaque carte montre le montant utilisé, le pourcentage atteint et ce qu’il reste ; une alerte apparaît quand tu approches de ta limite. Le résumé estime aussi le rythme nécessaire par jour et la dépense de fin de mois. L’onglet Épargne suit tes objectifs séparément.</p></li>
+      <li><div class="phone" data-still="ana"></div><h3>Analyses</h3><p>Choisis un jour, une semaine, un mois, une année ou une période personnalisée. Compare revenus et dépenses à la période précédente, puis explore les tendances et la répartition par catégorie. Des repères signalent les évolutions utiles. Premium ajoute l’analyse IA locale et le rapport PDF ; l’analyse nécessite un modèle installé sur le téléphone.</p></li>
+      <li><div class="phone" data-still="jours"></div><h3>Jours</h3><p>Dans l’onglet Jours des Analyses, compare tes dépenses moyennes du lundi au dimanche pour la période sélectionnée. Les jours à venir ne gonflent pas les moyennes, et le jour où tu dépenses le plus ressort en rouge. Tu vois rapidement si tes sorties se concentrent le week-end ou si un autre jour pèse davantage.</p></li>
+      <li><div class="phone" data-still="cat"></div><h3>Catégories</h3><p>Organise séparément tes dépenses et tes revenus. Crée des catégories avec leur nom, leur couleur et leur icône, puis ajoute des sous-catégories pour préciser le suivi, comme « Café » dans « Restaurants ». Cette structure sert ensuite à classer les opérations et à lire les budgets et analyses. Tu peux modifier ou supprimer les catégories depuis Réglages.</p></li>
+      <li><div class="phone" data-still="ops"></div><h3>Opérations</h3><p>Retrouve une dépense ou un revenu avec la recherche par commerçant, note ou catégorie, ou parcours le mois et change de compte. Les filtres séparent dépenses, revenus, échéances, abonnements, dettes, crédits, opérations récurrentes et reçus scannés. Ouvre une ligne pour la corriger ; Premium ajoute la liste des transferts entre comptes.</p></li>
     </ul>
-  </div>
-</section>
+  </div></section>
 
-<section class="registre snap-section" id="registre"><div class="wrap">
-  <h2>En détail</h2>
-  <ul class="idx">
-    <li><b>Dépenses récurrentes et rappels</b><i class="dot"></i><span>Gratuit</span></li>
-    <li><b>Dettes et prêts</b><i class="dot"></i><span>Gratuit</span></li>
-    <li><b>Étiquettes et calendrier</b><i class="dot"></i><span>Gratuit</span></li>
-    <li><b>Plusieurs devises</b><i class="dot"></i><span>Gratuit</span></li>
-    <li><b>Widget d'écran d'accueil</b><i class="dot"></i><span>Gratuit</span></li>
-    <li><b>Montants cachés en public</b><i class="dot"></i><span>Gratuit</span></li>
-    <li><b>Verrou par empreinte</b><i class="dot"></i><span>Gratuit</span></li>
-    <li><b>Corbeille</b><i class="dot"></i><span>Gratuit</span></li>
-    <li><b>Objectifs d'épargne</b><i class="dot"></i><span>1 gratuit</span></li>
-    <li><b>Suggestion de catégorie</b><i class="dot"></i><span class="g">Premium</span></li>
-    <li><b>Rapports PDF et Excel</b><i class="dot"></i><span class="g">Premium</span></li>
-    <li><b>Copies chiffrées et Google Drive</b><i class="dot"></i><span class="g">Premium</span></li>
-    <li><b>Virements entre comptes</b><i class="dot"></i><span class="g">Premium</span></li>
-    <li><b>Repères sur tes habitudes</b><i class="dot"></i><span class="g">Premium</span></li>
-    <li><b>Questions, dictée et prévisions</b><i class="dot"></i><span class="v">Premium+</span></li>
-    <li><b>Bilan écrit chaque mois</b><i class="dot"></i><span class="v">Premium+</span></li>
-  </ul>
-</div></section>
-
-<section class="peau snap-section" id="pourquoi"><div class="wrap">
-  <div><h2>Treize couleurs, trois thèmes, quatre papiers.</h2><p class="lead">Ici, change la peau de tout le site. Dans l'app, elle suit partout : l'accueil, les graphiques, même le grain du papier. Le thème sombre est gratuit. Les couleurs, le noir pur et les papiers sont dans Premium.</p></div>
-  <div class="ctl">
-    <div><p><span data-accent-name>Encre</span></p><div class="sws" role="group" aria-label="Couleur"><button type="button" class="sw" data-accent="palmier" style="--s:#0E5A4C" aria-label="Encre" title="Encre" aria-pressed="true"></button><button type="button" class="sw" data-accent="ocean" style="--s:#0B4F6C" aria-label="Océan" title="Océan" aria-pressed="false"></button><button type="button" class="sw" data-accent="prune" style="--s:#5E2A5E" aria-label="Prune" title="Prune" aria-pressed="false"></button><button type="button" class="sw" data-accent="terre" style="--s:#8A3E1F" aria-label="Terre" title="Terre" aria-pressed="false"></button><button type="button" class="sw" data-accent="olive" style="--s:#55601C" aria-label="Olive" title="Olive" aria-pressed="false"></button><button type="button" class="sw" data-accent="nuit" style="--s:#23305C" aria-label="Nuit" title="Nuit" aria-pressed="false"></button><button type="button" class="sw" data-accent="rose" style="--s:#A33A5E" aria-label="Rose" title="Rose" aria-pressed="false"></button><button type="button" class="sw" data-accent="charbon" style="--s:#30353A" aria-label="Charbon" title="Charbon" aria-pressed="false"></button><button type="button" class="sw" data-accent="safran" style="--s:#946000" aria-label="Safran" title="Safran" aria-pressed="false"></button><button type="button" class="sw" data-accent="zellige" style="--s:#1E4E9B" aria-label="Zellige" title="Zellige" aria-pressed="false"></button><button type="button" class="sw" data-accent="grenade" style="--s:#8C2350" aria-label="Grenade" title="Grenade" aria-pressed="false"></button><button type="button" class="sw" data-accent="argan" style="--s:#7A4A12" aria-label="Argan" title="Argan" aria-pressed="false"></button><button type="button" class="sw" data-accent="améthyste" style="--s:#5A3E9E" aria-label="Améthyste" title="Améthyste" aria-pressed="false"></button></div></div>
-    <div><p>Thème</p><div class="seg" role="group" aria-label="Thème"><button type="button" data-mode="auto" aria-pressed="true">Auto</button><button type="button" data-mode="clair" aria-pressed="false">Clair</button><button type="button" data-mode="sombre" aria-pressed="false">Sombre</button><button type="button" data-mode="noir" aria-pressed="false">Noir pur</button></div></div>
-    <div><p>Papier</p><div class="seg" role="group" aria-label="Papier"><button type="button" data-paper-set="plain" aria-pressed="false">Uni</button><button type="button" data-paper-set="lined" aria-pressed="false">Ligné</button><button type="button" data-paper-set="grid" aria-pressed="true">Quadrillé</button><button type="button" data-paper-set="dots" aria-pressed="false">Points</button></div></div>
+<section class="peau" id="pourquoi"><div class="wrap">
+  <div class="peau-intro"><p class="eyebrow">À TON GOÛT</p><h2>Treize couleurs, trois thèmes, quatre papiers.</h2><p class="lead">Change la peau de tout le site. Dans l'app, elle suit partout : l'accueil, les graphiques et le grain du papier. Le thème sombre est gratuit. Les couleurs, le noir pur et les papiers sont dans Premium.</p></div>
+  <div class="peau-showcase">
+    <div class="peau-controls"><div class="ctl">
+<div><p><span data-accent-name="">Encre</span></p><div aria-label="Couleur" class="sws" role="group"><button aria-label="Encre" aria-pressed="true" class="sw" data-accent="palmier" style="--s:#0E5A4C" title="Encre" type="button"></button><button aria-label="Océan" aria-pressed="false" class="sw" data-accent="ocean" style="--s:#0B4F6C" title="Océan" type="button"></button><button aria-label="Prune" aria-pressed="false" class="sw" data-accent="prune" style="--s:#5E2A5E" title="Prune" type="button"></button><button aria-label="Terre" aria-pressed="false" class="sw" data-accent="terre" style="--s:#8A3E1F" title="Terre" type="button"></button><button aria-label="Olive" aria-pressed="false" class="sw" data-accent="olive" style="--s:#55601C" title="Olive" type="button"></button><button aria-label="Nuit" aria-pressed="false" class="sw" data-accent="nuit" style="--s:#23305C" title="Nuit" type="button"></button><button aria-label="Rose" aria-pressed="false" class="sw" data-accent="rose" style="--s:#A33A5E" title="Rose" type="button"></button><button aria-label="Charbon" aria-pressed="false" class="sw" data-accent="charbon" style="--s:#30353A" title="Charbon" type="button"></button><button aria-label="Safran" aria-pressed="false" class="sw" data-accent="safran" style="--s:#946000" title="Safran" type="button"></button><button aria-label="Zellige" aria-pressed="false" class="sw" data-accent="zellige" style="--s:#1E4E9B" title="Zellige" type="button"></button><button aria-label="Grenade" aria-pressed="false" class="sw" data-accent="grenade" style="--s:#8C2350" title="Grenade" type="button"></button><button aria-label="Argan" aria-pressed="false" class="sw" data-accent="argan" style="--s:#7A4A12" title="Argan" type="button"></button><button aria-label="Améthyste" aria-pressed="false" class="sw" data-accent="améthyste" style="--s:#5A3E9E" title="Améthyste" type="button"></button></div></div>
+<div><p>Thème</p><div aria-label="Thème" class="seg" role="group"><button aria-pressed="true" data-mode="auto" type="button">Auto</button><button aria-pressed="false" data-mode="clair" type="button">Clair</button><button aria-pressed="false" data-mode="sombre" type="button">Sombre</button><button aria-pressed="false" data-mode="noir" type="button">Noir pur</button></div></div>
+<div><p>Papier</p><div aria-label="Papier" class="seg" role="group"><button aria-pressed="false" data-paper-set="plain" type="button">Uni</button><button aria-pressed="false" data-paper-set="lined" type="button">Ligné</button><button aria-pressed="true" data-paper-set="grid" type="button">Quadrillé</button><button aria-pressed="false" data-paper-set="dots" type="button">Points</button></div></div>
+</div></div>
+    <aside class="skin-preview" aria-label="Aperçu des couleurs et du papier sélectionnés">
+      <div class="skin-preview-head"><span>APERÇU EN DIRECT</span><b data-accent-name>Encre</b></div>
+      <div class="paper-sample">
+        <div class="sample-top"><span>DÉPENSES TRACKER</span><span>AUJOURD'HUI</span></div>
+        <p class="sample-label">Encore aujourd'hui</p>
+        <div class="sample-amount">84 <small>MAD</small></div>
+        <div class="sample-rule"></div>
+        <div class="sample-row"><span>Courses</span><b>210 MAD</b></div>
+        <div class="sample-row"><span>Transport</span><b>45 MAD</b></div>
+      </div>
+      <p class="sample-note">L'aperçu suit chaque choix de couleur, de thème et de papier.</p>
+    </aside>
   </div>
 </div></section>
 
-<section class="priv snap-section" id="confidentialite"><div class="wrap">
+<section class="priv" id="confidentialite"><div class="wrap">
   <div><h2>Coupe internet. Elle continue.</h2><p class="lead">Dépenses Tracker n'a pas de serveur. Tes comptes sont dans ton téléphone et n'en sortent que si tu le décides.</p>
     <button class="plane" type="button" role="switch" aria-checked="false"><i class="ion" aria-hidden="true">&#61705;</i><span>Mode avion</span><span class="tog" aria-hidden="true"></span></button>
     <p class="small" style="margin-top:22px"><a href="confidentialite.html">Lire la politique de confidentialité</a>, en français et en arabe.</p></div>
@@ -164,9 +163,21 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   </ul>
 </div></section>
 
-<section class="prix snap-section" id="tarifs"><div class="wrap">
+<section class="prix" id="tarifs"><div class="wrap">
   <header><h2>Gratuit pour suivre. Premium pour aller plus loin.</h2><p class="lead">Une fois pour l'app complète, ou chaque mois si tu veux aussi l'assistant.</p></header>
-  <p class="promo" id="promo" hidden>Jusqu'au 31 décembre 2026, acheter Premium te donne Premium et Premium+ à vie, pour 79,99 MAD une seule fois.</p>
+  <aside class="promo" id="promo" aria-label="Offre de lancement jusqu'au 31 décembre 2026" hidden>
+    <div class="promo-main">
+      <span class="promo-kicker">Jusqu'au 31 décembre 2026 · offre de fin d'année</span>
+      <h3>Premium + Premium+ à vie.</h3>
+      <p>Un seul achat Premium. Tu gardes les deux offres à vie.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker">Je profite de l'offre</a>
+    </div>
+    <div class="promo-price" aria-label="79,99 MAD, paiement unique">
+      <span class="promo-price-tag">Pass à vie</span>
+      <div class="promo-price-number"><strong>79,99</strong><small>MAD</small></div>
+      <span class="promo-price-note">Un paiement unique</span>
+    </div>
+  </aside>
   <div class="plans">
     <div class="plan p0"><h3>Gratuit</h3><div><div class="p num">0 <small>MAD</small></div><p class="per">Aussi longtemps que tu veux</p></div>
       <ul><li><i class="ion" aria-hidden="true">&#61981;</i>2 comptes, budgets et rappels illimités</li><li><i class="ion" aria-hidden="true">&#61981;</i>3 tickets lus par mois</li><li><i class="ion" aria-hidden="true">&#61981;</i>1 objectif d'épargne</li><li><i class="ion" aria-hidden="true">&#61981;</i>3 mois d'historique</li><li><i class="ion" aria-hidden="true">&#61981;</i>Thème clair et thème sombre</li></ul>
@@ -181,25 +192,56 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   <p class="small">Les paiements passent par Google Play. Un abonnement s'arrête quand tu veux depuis Google Play, et tes données restent dans ton téléphone.</p>
 </div></section>
 
-<section class="qui snap-section"><div class="wrap">
-  <div><h2>Faite au Maroc, par une seule personne.</h2><p>En juin 2026, Mohammed Benlamine part d'une idée simple : une app de budget en dirhams, qui marche sans connexion et ne demande rien. Elle sort sur Google Play à l'automne. La version 6, celle que tu vois ici, est arrivée en décembre.</p></div>
-  <div><h2>Une fonction par jour, en vidéo.</h2><p>Sur Instagram, la série « One Day, One Feature » montre l'app petit à petit. C'est aussi l'endroit pour poser une question ou proposer une idée.</p><a class="btn btn-o" href="https://www.instagram.com/depenses_tracker/"><i class="ion" aria-hidden="true">&#62457;</i>Suivre @depenses_tracker</a></div>
+<section class="about-faq" id="faq" aria-label="À propos et questions fréquentes"><div class="wrap">
+  <article class="about-intro">
+    <div class="about-copy">
+      <p class="eyebrow">LE PROJET</p>
+      <h2>Faite au Maroc, par une seule personne.</h2>
+      <p>En juin 2026, Mohammed Benlamine part d'une idée simple : une app de budget en dirhams, qui marche sans connexion et ne demande rien. Elle sort sur Google Play à l'automne. La version 6, celle que tu vois ici, est arrivée en décembre.</p>
+    </div>
+    <div class="about-social"><h3>Une fonction par jour, en vidéo.</h3><p>Sur Instagram, la série « One Day, One Feature » montre l'app petit à petit. C'est aussi l'endroit pour poser une question ou proposer une idée.</p><div class="about-social-bottom"><a class="btn btn-o" href="https://www.instagram.com/depenses_tracker/"><i class="ion" aria-hidden="true">&#62457;</i>Suivre @depenses_tracker</a><div class="creator-signature"><span>Mohammed Benlamine</span><small>Version 6 · décembre 2026</small></div></div></div>
+  </article>
+  <div class="faq-stack">
+  <div class="faq-group"><p class="eyebrow">QUESTIONS FRÉQUENTES</p><h3>Avant d'installer</h3>
+    <div class="faq-list">
+      <details><summary>L'app se connecte-t-elle à ma banque ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Non. Tu notes tes opérations, tu les dictes ou tu scannes le ticket. L'app ne demande jamais tes identifiants bancaires.</p></details>
+      <details><summary>Faut-il internet ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Non, pour tout ce qui touche à tes comptes. Internet sert seulement à installer l'app, acheter Premium, télécharger un modèle pour l'assistant et, si tu le veux, garder une copie sur ton Google Drive. Le lecteur de tickets de Google peut aussi envoyer des informations techniques, jamais tes photos ni tes montants.</p></details>
+      <details><summary>Quelle différence entre Premium et Premium+ ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Premium s'achète une fois et retire toutes les limites de l'app. Premium+ est un abonnement qui ajoute l'assistant : questions, dictée, prévisions et bilan du mois. Il ouvre aussi tout Premium tant qu'il est actif.</p></details>
+      <details><summary>Et si j'arrête Premium+ ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Tes données restent, et l'app continue. L'assistant se ferme, et tu gardes Premium si tu l'as acheté.</p></details>
+      <details><summary>J'ai acheté Premium avant 2027. Qu'est-ce que je garde ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Tout, à vie : Premium et aussi Premium+, sans abonnement.</p></details>
+    </div>
+  </div>
+  <div class="faq-group"><p class="eyebrow">EN PLUS</p><h3>Encore quelques réponses</h3>
+    <div class="faq-list">
+      <details><summary>Quelle place prend l'assistant ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Rien de plus pour l'essentiel. Le modèle est facultatif, et tu choisis sa taille : 533 Mo, 1,3 Go ou 2,7 Go. Tu peux le supprimer à tout moment.</p></details>
+      <details><summary>Je change de téléphone. Comment je fais ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Avec Premium, tu crées une copie chiffrée par un mot de passe, ou une sauvegarde sur ton Google Drive, puis tu l'ouvres sur le nouveau téléphone. Garde bien le mot de passe de la copie : personne ne peut le retrouver à ta place.</p></details>
+      <details><summary>Et si je désinstalle l'app ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Tes données s'effacent avec elle, puisqu'elles n'existent nulle part ailleurs. Fais une copie avant si tu veux les garder.</p></details>
+      <details><summary>Et sur iPhone ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Pas pour le moment. L'app existe sur Android.</p></details>
+    </div>
+  </div>
+  </div>
 </div></section>
 
-<section class="faq snap-section" id="faq"><div class="wrap"><h2>Avant d'installer</h2><div>
-  <details><summary>L'app se connecte-t-elle à ma banque ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Non. Tu notes tes opérations, tu les dictes ou tu scannes le ticket. L'app ne demande jamais tes identifiants bancaires.</p></details>
-  <details><summary>Faut-il internet ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Non, pour tout ce qui touche à tes comptes. Internet sert seulement à installer l'app, acheter Premium, télécharger un modèle pour l'assistant et, si tu le veux, garder une copie sur ton Google Drive. Le lecteur de tickets de Google peut aussi envoyer des informations techniques, jamais tes photos ni tes montants.</p></details>
-  <details><summary>Quelle différence entre Premium et Premium+ ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Premium s'achète une fois et retire toutes les limites de l'app. Premium+ est un abonnement qui ajoute l'assistant : questions, dictée, prévisions et bilan du mois. Il ouvre aussi tout Premium tant qu'il est actif.</p></details>
-  <details><summary>Et si j'arrête Premium+ ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Tes données restent, et l'app continue. L'assistant se ferme, et tu gardes Premium si tu l'as acheté.</p></details>
-  <details><summary>J'ai acheté Premium avant 2027. Qu'est-ce que je garde ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Tout, à vie : Premium et aussi Premium+, sans abonnement.</p></details>
-  <details><summary>Quelle place prend l'assistant ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Rien de plus pour l'essentiel. Le modèle est facultatif, et tu choisis sa taille : 533 Mo, 1,3 Go ou 2,7 Go. Tu peux le supprimer à tout moment.</p></details>
-  <details><summary>Je change de téléphone. Comment je fais ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Avec Premium, tu crées une copie chiffrée par un mot de passe, ou une sauvegarde sur ton Google Drive, puis tu l'ouvres sur le nouveau téléphone. Garde bien le mot de passe de la copie : personne ne peut le retrouver à ta place.</p></details>
-  <details><summary>Et si je désinstalle l'app ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Tes données s'effacent avec elle, puisqu'elles n'existent nulle part ailleurs. Fais une copie avant si tu veux les garder.</p></details>
-  <details><summary>Et sur iPhone ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Pas pour le moment. L'app existe sur Android.</p></details>
-</div></div></section>
-
-<section class="end snap-section"><div class="wrap"><h2>Commence par ta prochaine dépense.</h2><a class="play" href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker"><img src="assets/badge-google-play-fr.png" alt="Disponible sur Google Play" width="202" height="60" loading="lazy"></a><p>Gratuit, sans compte et sans publicité.</p></div></section>
+<section class="end" id="fin" aria-labelledby="end-title">
+  <div class="wrap">
+    <div class="end-cta">
+      <p class="eyebrow">DÉPENSES TRACKER SUR ANDROID</p>
+      <h2 id="end-title">Commence par ta prochaine dépense.</h2>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker"><img src="assets/badge-google-play-fr.png" alt="Disponible sur Google Play" width="202" height="60" loading="lazy"></a>
+      <p>Gratuit, sans compte et sans publicité.</p>
+    </div>
+    <footer class="end-footer" aria-label="Informations et liens">
+      <a class="footer-brand" href="#top"><img src="assets/icon.png" alt="" width="48" height="48"><span>Dépenses Tracker<small>Simplement tes dépenses, en dirhams.</small></span></a>
+      <nav class="footer-links" aria-label="Liens de pied de page">
+        <a href="confidentialite.html">Politique de confidentialité</a>
+        <a href="https://www.instagram.com/depenses_tracker/">Instagram</a>
+        <a href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker">Google Play</a>
+      </nav>
+      <span class="copyright">© 2026 Mohammed Benlamine</span>
+      <p class="legal">Google Play et le logo Google Play sont des marques de Google LLC. Les autres noms cités dans les exemples appartiennent à leurs propriétaires ; les montants affichés sont inventés.</p>
+    </footer>
+  </div>
+</section>
 </main>
-<footer class="snap-section"><div class="wrap"><a href="confidentialite.html">Politique de confidentialité</a><a href="https://www.instagram.com/depenses_tracker/">Instagram</a><a href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker">Google Play</a><span>© 2026 Mohammed Benlamine</span><p class="legal">Google Play et le logo Google Play sont des marques de Google LLC. Les autres noms cités dans les exemples appartiennent à leurs propriétaires ; les montants affichés sont inventés.</p></div></footer>
 <div class="mcta"><a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker">Installer gratuitement</a></div>
 </body></html>
