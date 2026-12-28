@@ -198,6 +198,7 @@
 
   /* ---- barre du haut et bouton du bas ---- */
   const top = $('.top'), cta = $('.mcta'), end = $('.end'), badge = $('.hero .play');
+  $$('.section-menu-list a').forEach(link => link.addEventListener('click', () => link.closest('.section-menu')?.removeAttribute('open')));
   const io = new IntersectionObserver(() => {
     const past = badge.getBoundingClientRect().bottom < 0, last = end.getBoundingClientRect().top < innerHeight;
     cta.classList.toggle('on', past && !last);

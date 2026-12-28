@@ -688,6 +688,32 @@ html[data-paper=dots] .paper-sample{background-image:radial-gradient(circle,colo
 }
 @media(max-width:860px){.end>.wrap{min-height:0}.end-cta{padding:0}.end-footer{display:flex}}
 
+/* Mobile : garder le menu accessible et chaque panneau dans la largeur de l'écran. */
+@media(max-width:1280px){
+  .top-nav{display:none!important}
+  .section-menu{display:block}
+}
+@media(max-width:860px){
+  :root{--nav-height:calc(66px + env(safe-area-inset-top));--sec:clamp(64px,10vw,88px)}
+  .top{padding-top:env(safe-area-inset-top)}
+  .top .wrap{min-width:0}
+  .section-menu>summary{min-height:44px;padding:10px 12px}
+  .section-menu-list a{min-height:44px;display:flex;align-items:center}
+  .section-menu-list,.asks,.shelf ul{-webkit-overflow-scrolling:touch}
+  .acts{grid-template-columns:minmax(0,1fr)}
+  .acts>.act{grid-column:1/-1;min-width:0}
+  .calc,.bill{min-width:0;max-width:100%}
+  .end{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .top .wrap{gap:8px}
+  .brand{flex:1;min-width:0;max-width:calc(100% - 58px);margin-right:0;gap:6px;padding:4px;font-size:14px}
+  .brand img{width:34px;height:34px}
+  .brand strong{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .skinbtn{display:none}
+  .section-menu>summary{padding-inline:12px}
+}
+
 
 /* Une validation de facture devient un vrai moment de confirmation. */
 .bill{position:relative;overflow:hidden;transition:border-color .32s,box-shadow .32s,transform .32s}
