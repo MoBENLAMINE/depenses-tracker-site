@@ -237,45 +237,41 @@ html.peau-go::view-transition-new(root){animation:peau .62s cubic-bezier(.3,.1,.
 @media (max-width:480px){.rail .sws,.ctl .sws{display:grid;grid-template-columns:repeat(7,44px);justify-content:space-between;margin:0;gap:6px 0}.ctl .sw{width:44px;height:44px}.ctl .sw::before{width:34px;height:34px}}
 @media (max-width:350px){.rail .sws,.ctl .sws,#skin .sws{grid-template-columns:repeat(6,44px)}}
 
-/* Append to the end of assets/site.css.
-   Based on the actual section markup in index.html. */
-
+/* Append to assets/site.css. Snap the document's native scroll container;
+   retain its existing 88px offset for the sticky site header. */
 html {
-  scroll-snap-type: y proximity;
-  scroll-padding-top: 88px; /* sticky .top on desktop */
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 88px;
 }
 
-/* Snap only the short, full-screen visual sections. Keep the long sections
-   (.day, .prix, .faq, .priv) in natural document flow. */
-.hero,
-.ai,
-.peau,
-.qui,
-.end {
+/* Snap only the short, section-led parts of the page. Long content sections
+   (daily features, screen shelf, pricing, story and FAQ) remain ordinary flow. */
+main > .hero,
+main > .ai,
+main > .priv,
+main > .end {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
   min-height: 100vh;
   min-height: 100svh;
-  scroll-snap-align: start;
 }
 
+/* On narrower screens, avoid forcing viewport-sized stages around the tall
+   phone mockups and stacked content; section snapping itself stays native. */
 @media (max-width: 860px) {
-  html {
-    scroll-padding-top: 64px; /* mobile .top */
+  main > .hero,
+  main > .ai,
+  main > .priv,
+  main > .end {
+    min-height: auto;
   }
 }
 
-/* Preserve the horizontal carousel's existing independent snap points. */
-.shelf ul {
-  scroll-snap-type: x proximity;
-}
-
-/* Leave scrolling inside the phone mockups and other nested scrollers native. */
-.scr [data-scroll] {
-  overscroll-behavior: contain;
-}
-
+/* Keep native touch, trackpad and keyboard scrolling; disable snapping when
+   the visitor requests reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
     scroll-snap-type: none;
+    scroll-behavior: auto;
   }
 }
