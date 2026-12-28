@@ -236,17 +236,3 @@ html.peau-go::view-transition-new(root){animation:peau .62s cubic-bezier(.3,.1,.
 #skin .sws{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center}
 @media (max-width:480px){.rail .sws,.ctl .sws{display:grid;grid-template-columns:repeat(7,44px);justify-content:space-between;margin:0;gap:6px 0}.ctl .sw{width:44px;height:44px}.ctl .sw::before{width:34px;height:34px}}
 @media (max-width:350px){.rail .sws,.ctl .sws,#skin .sws{grid-template-columns:repeat(6,44px)}}
-
-/* Navigation verticale : seules les sections tenant dans l'écran sont des cibles. */
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-snap-type: y proximity; }
-  .page-snap-target {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    scroll-margin-top: 88px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-snap-type: none; }
-  .page-snap-target { scroll-snap-align: none; }
-}
