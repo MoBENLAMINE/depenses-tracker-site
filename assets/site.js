@@ -168,61 +168,71 @@
     cta.classList.toggle('on', past && !last);
   }); [badge, end].forEach(e => io.observe(e));
   addEventListener('scroll', () => top.classList.toggle('on', scrollY > 8), { passive: true });
-  /* ---- un cran de molette = un écran ---- */
-  const screens = $$('.screen');
-  const headPx = () => parseFloat(getComputedStyle(root).getPropertyValue('--head')) || 72;
-  const snapMQ = matchMedia('(min-width:861px) and (pointer:fine)');
-  let wheelLock = false, wheelTimer;
 
-  const inScrollable = (el, dy) => {
-    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
-      const cs = getComputedStyle(n);
-      const oy = cs.overflowY;
-      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 2) {
-        if (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 2 : n.scrollTop > 2) return true;
+  /* ---- un cran de molette = un écran (desktop) ---- */
+  (() => {
+    const screens = $$('main > section');
+    if (screens.length < 2) return;
+
+    const headPx = () => {
+      const v = parseFloat(getComputedStyle(root).getPropertyValue('--head'));
+      return isFinite(v) && v > 0 ? v : 72;
+    };
+    const snapMQ = matchMedia('(min-width:861px) and (pointer:fine)');
+    let lock = false, lockTimer = 0;
+
+    const inScroller = (el, dy) => {
+      for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+        if (!(n instanceof Element)) continue;
+        const cs = getComputedStyle(n);
+        if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && n.scrollHeight > n.clientHeight + 4) {
+          if (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 4 : n.scrollTop > 4) return true;
+        }
       }
-    }
-    return false;
-  };
+      return false;
+    };
 
-  const currentScreen = () => {
-    const y = headPx() + 6;
-    let i = screens.findIndex(s => {
-      const r = s.getBoundingClientRect();
-      return r.top <= y && r.bottom > y;
-    });
-    if (i < 0) {
-      i = screens.reduce((best, s, j) =>
-        Math.abs(s.getBoundingClientRect().top - headPx()) <
-        Math.abs(screens[best].getBoundingClientRect().top - headPx()) ? j : best, 0);
-    }
-    return i;
-  };
+    const idxNow = () => {
+      const y = headPx() + 4;
+      for (let i = 0; i < screens.length; i++) {
+        const r = screens[i].getBoundingClientRect();
+        if (r.top <= y && r.bottom > y) return i;
+      }
+      let best = 0, bd = Infinity;
+      screens.forEach((s, i) => {
+        const d = Math.abs(s.getBoundingClientRect().top - headPx());
+        if (d < bd) { bd = d; best = i; }
+      });
+      return best;
+    };
 
-  if (screens.length) addEventListener('wheel', e => {
-    if (!snapMQ.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaY) < 4) return;
-    if (e.target.closest('#skin')) { e.preventDefault(); return; }
-    if (inScrollable(e.target, e.deltaY)) return;
+    addEventListener('wheel', e => {
+      if (!snapMQ.matches || e.ctrlKey || e.shiftKey) return;
+      if (e.target.closest && e.target.closest('#skin')) return;
 
-    const idx = currentScreen();
-    const dir = e.deltaY > 0 ? 1 : -1;
-    const cur = screens[idx];
-    if (!cur) return;
+      /* Firefox renvoie deltaMode=1 (lignes) ; certains pilotes deltaMode=2 (pages) */
+      const mul = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+      const dy = e.deltaY * mul;
+      if (!dy) return;
 
-    const r = cur.getBoundingClientRect();
-    if (dir > 0 && r.bottom > innerHeight + 2) return;
-    if (dir < 0 && r.top < headPx() - 2) return;
+      if (inScroller(e.target, dy)) return;
 
-    e.preventDefault();
-    if (wheelLock) return;
+      const i = idxNow();
+      const r = screens[i].getBoundingClientRect();
+      const avail = innerHeight - headPx();
+      if (r.height > avail + 2) return; /* section plus haute que l'écran → scroll normal */
 
-    const next = Math.max(0, Math.min(screens.length - 1, idx + dir));
-    if (next === idx) return;
+      const next = i + (dy > 0 ? 1 : -1);
+      if (next < 0 || next >= screens.length) return;
 
-    wheelLock = true;
-    clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => { wheelLock = false; }, 680);
+      e.preventDefault();
+      if (lock) return;
+      lock = true;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => { lock = false; }, 720);
 
-    const top = screens[next].getBoundingClientRect().top + scrollY - headPx();
-    scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
-  }, { passive: false });})();
+      const top = screens[next].getBoundingClientRect().top + scrollY - headPx();
+      scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+    }, { passive: false });
+  })();
+})();
