@@ -50,7 +50,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
 </div>
 
 <main id="main">
-<section class="hero screen"><div class="wrap">
+<section class="hero"><div class="wrap">
   <div>
     <h1>Demande à ton argent où il va.</h1>
     <p class="lead">Dépenses Tracker suit tes dépenses en dirhams et te répond avec tes vrais chiffres. Tout se passe dans ton téléphone, même sans internet.</p>
@@ -64,7 +64,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   </div>
 </div></section>
 
-<section class="ai screen" id="essayer"><div class="wrap">
+<section class="ai" id="essayer"><div class="wrap">
   <div>
     <h2>Une question, une réponse, tes chiffres.</h2>
     <p class="lead">L'assistant lit tes comptes, fait le calcul et te montre d'où il vient. Il n'invente pas de montant et n'envoie rien ailleurs.</p>
@@ -89,7 +89,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   <div class="phone" id="chat" data-start="q-compare" role="group" aria-label="L'assistant de l'app"><div class="body"><div class="glass"><div class="stat"><span>14:20</span></div><div class="scr"></div><div class="snack" role="status"></div></div></div></div>
 </div></section>
 
-<section class="day screen" id="fonctions"><div class="wrap">
+<section class="day" id="fonctions"><div class="wrap">
   <header><h2>Le matin, tu sais combien tu peux dépenser.</h2><p class="lead">Un seul chiffre, calculé à partir de tes budgets et de ce que tu as déjà dépensé aujourd'hui.</p></header>
   <div class="acts">
     <div class="act act-1"><h3>D'où vient ce chiffre</h3>
@@ -102,7 +102,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   </div>
 </div></section>
 
-<section class="day screen" id="quotidien-2"><div class="wrap">
+<section class="day" id="quotidien-2"><div class="wrap">
   <div class="acts">
     <div class="act act-3" id="recu"><h3>Le ticket se lit tout seul</h3><p>Tu prends la photo, l'app remplit le montant, le marchand et la date. La photo ne quitte pas le téléphone.</p></div>
     <div class="act act-4"><div class="scan ok" id="scan"><div class="tick" aria-hidden="true"><div class="c">MARJANE</div><div class="c">17/12/2026 18:42</div><br><div><span>LAIT x2</span><span>14,00</span></div><div><span>PAIN</span><span>9,50</span></div><div><span>POULET</span><span>66,00</span></div><div><span>FRUITS</span><span>58,50</span></div><div><span>LESSIVE</span><span>62,00</span></div><div class="T"><span>TOTAL</span><span>210,00</span></div><i class="beam"></i></div>
@@ -111,7 +111,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   </div>
 </div></section>
 
-<section class="shelf screen" id="ecrans">
+<section class="shelf" id="ecrans">
   <div class="wrap"><h2>Tout le reste, au même endroit.</h2></div>
   <ul tabindex="0" aria-label="Écrans de l'app">
     <li><div class="phone" data-still="up"></div><h3>À venir</h3><p>Tes factures jusqu'au salaire, et ce qu'il restera après.</p></li>
@@ -123,7 +123,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   </ul>
 </section>
 
-<section class="idx-screen screen" id="liste-fonctions"><div class="wrap">
+<section id="liste-fonctions"><div class="wrap">
   <ul class="idx">
     <li><b>Dépenses récurrentes et rappels</b><i class="dot"></i><span>Gratuit</span></li>
     <li><b>Dettes et prêts</b><i class="dot"></i><span>Gratuit</span></li>
@@ -153,7 +153,7 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   </div>
 </div></section>
 
-<section class="priv screen" id="confidentialite"><div class="wrap">
+<section class="priv" id="confidentialite"><div class="wrap">
   <div><h2>Coupe internet. Elle continue.</h2><p class="lead">Dépenses Tracker n'a pas de serveur. Tes comptes sont dans ton téléphone et n'en sortent que si tu le décides.</p>
     <button class="plane" type="button" role="switch" aria-checked="false"><i class="ion" aria-hidden="true">&#61705;</i><span>Mode avion</span><span class="tog" aria-hidden="true"></span></button>
     <p class="small" style="margin-top:22px"><a href="confidentialite.html">Lire la politique de confidentialité</a>, en français et en arabe.</p></div>
@@ -167,12 +167,12 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   </ul>
 </div></section>
 
-<section class="prix screen" id="tarifs"><div class="wrap">
+<section class="prix" id="tarifs"><div class="wrap">
   <header><h2>Gratuit pour suivre. Premium pour aller plus loin.</h2><p class="lead">Une fois pour l'app complète, ou chaque mois si tu veux aussi l'assistant.</p></header>
   <p class="promo" id="promo" hidden>Jusqu'au 31 décembre 2026, acheter Premium te donne Premium et Premium+ à vie, pour 79,99 MAD une seule fois.</p>
 </div></section>
 
-<section class="prix plans-screen screen" id="plans"><div class="wrap">
+<section class="prix plans-screen" id="plans"><div class="wrap">
   <div class="plans">
     <div class="plan p0"><h3>Gratuit</h3><div><div class="p num">0 <small>MAD</small></div><p class="per">Aussi longtemps que tu veux</p></div>
       <ul><li><i class="ion" aria-hidden="true">&#61981;</i>2 comptes, budgets et rappels illimités</li><li><i class="ion" aria-hidden="true">&#61981;</i>3 tickets lus par mois</li><li><i class="ion" aria-hidden="true">&#61981;</i>1 objectif d'épargne</li><li><i class="ion" aria-hidden="true">&#61981;</i>3 mois d'historique</li><li><i class="ion" aria-hidden="true">&#61981;</i>Thème clair et thème sombre</li></ul>
@@ -187,12 +187,12 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   <p class="small">Les paiements passent par Google Play. Un abonnement s'arrête quand tu veux depuis Google Play, et tes données restent dans ton téléphone.</p>
 </div></section>
 
-<section class="qui screen"><div class="wrap">
+<section class="qui"><div class="wrap">
   <div><h2>Faite au Maroc, par une seule personne.</h2><p>En juin 2026, Mohammed Benlamine part d'une idée simple : une app de budget en dirhams, qui marche sans connexion et ne demande rien. Elle sort sur Google Play à l'automne. La version 6, celle que tu vois ici, est arrivée en décembre.</p></div>
   <div><h2>Une fonction par jour, en vidéo.</h2><p>Sur Instagram, la série « One Day, One Feature » montre l'app petit à petit. C'est aussi l'endroit pour poser une question ou proposer une idée.</p><a class="btn btn-o" href="https://www.instagram.com/depenses_tracker/"><i class="ion" aria-hidden="true">&#62457;</i>Suivre @depenses_tracker</a></div>
 </div></section>
 
-<section class="faq screen" id="faq"><div class="wrap"><h2>Avant d'installer</h2><div>
+<section class="faq" id="faq"><div class="wrap"><h2>Avant d'installer</h2><div>
   <details><summary>L'app se connecte-t-elle à ma banque ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Non. Tu notes tes opérations, tu les dictes ou tu scannes le ticket. L'app ne demande jamais tes identifiants bancaires.</p></details>
   <details><summary>Faut-il internet ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Non, pour tout ce qui touche à tes comptes. Internet sert seulement à installer l'app, acheter Premium, télécharger un modèle pour l'assistant et, si tu le veux, garder une copie sur ton Google Drive. Le lecteur de tickets de Google peut aussi envoyer des informations techniques, jamais tes photos ni tes montants.</p></details>
   <details><summary>Quelle différence entre Premium et Premium+ ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Premium s'achète une fois et retire toutes les limites de l'app. Premium+ est un abonnement qui ajoute l'assistant : questions, dictée, prévisions et bilan du mois. Il ouvre aussi tout Premium tant qu'il est actif.</p></details>
@@ -200,16 +200,17 @@ try{var S=JSON.parse(localStorage.getItem('dt-peau')||'null');if(S){var D=docume
   <details><summary>J'ai acheté Premium avant 2027. Qu'est-ce que je garde ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Tout, à vie : Premium et aussi Premium+, sans abonnement.</p></details>
 </div></div></section>
 
-<section class="faq screen" id="faq-2"><div class="wrap"><h2>Encore quelques questions</h2><div>
+<section class="faq" id="faq-2"><div class="wrap"><h2>Encore quelques questions</h2><div>
   <details><summary>Quelle place prend l'assistant ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Rien de plus pour l'essentiel. Le modèle est facultatif, et tu choisis sa taille : 533 Mo, 1,3 Go ou 2,7 Go. Tu peux le supprimer à tout moment.</p></details>
   <details><summary>Je change de téléphone. Comment je fais ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Avec Premium, tu crées une copie chiffrée par un mot de passe, ou une sauvegarde sur ton Google Drive, puis tu l'ouvres sur le nouveau téléphone. Garde bien le mot de passe de la copie : personne ne peut le retrouver à ta place.</p></details>
   <details><summary>Et si je désinstalle l'app ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Tes données s'effacent avec elle, puisqu'elles n'existent nulle part ailleurs. Fais une copie avant si tu veux les garder.</p></details>
   <details><summary>Et sur iPhone ?<i class="ion" aria-hidden="true">&#62002;</i></summary><p>Pas pour le moment. L'app existe sur Android.</p></details>
 </div></div></section>
 
-<section class="end screen" id="fin">
+<section class="end" id="fin">
   <div class="wrap"><h2>Commence par ta prochaine dépense.</h2><a class="play" href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker"><img src="assets/badge-google-play-fr.png" alt="Disponible sur Google Play" width="202" height="60" loading="lazy"></a><p>Gratuit, sans compte et sans publicité.</p></div>
   <footer><div class="wrap"><a href="confidentialite.html">Politique de confidentialité</a><a href="https://www.instagram.com/depenses_tracker/">Instagram</a><a href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker">Google Play</a><span>© 2026 Mohammed Benlamine</span><p class="legal">Google Play et le logo Google Play sont des marques de Google LLC. Les autres noms cités dans les exemples appartiennent à leurs propriétaires ; les montants affichés sont inventés.</p></div></footer>
 </section>
+</main>
 <div class="mcta"><a class="btn btn-p" href="https://play.google.com/store/apps/details?id=com.mobenlamine.depensestracker">Installer gratuitement</a></div>
 </body></html>
