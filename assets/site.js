@@ -168,4 +168,61 @@
     cta.classList.toggle('on', past && !last);
   }); [badge, end].forEach(e => io.observe(e));
   addEventListener('scroll', () => top.classList.toggle('on', scrollY > 8), { passive: true });
-})();
+  /* ---- un cran de molette = un écran ---- */
+  const screens = $$('.screen');
+  const headPx = () => parseFloat(getComputedStyle(root).getPropertyValue('--head')) || 72;
+  const snapMQ = matchMedia('(min-width:861px) and (pointer:fine)');
+  let wheelLock = false, wheelTimer;
+
+  const inScrollable = (el, dy) => {
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      const oy = cs.overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 2) {
+        if (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 2 : n.scrollTop > 2) return true;
+      }
+    }
+    return false;
+  };
+
+  const currentScreen = () => {
+    const y = headPx() + 6;
+    let i = screens.findIndex(s => {
+      const r = s.getBoundingClientRect();
+      return r.top <= y && r.bottom > y;
+    });
+    if (i < 0) {
+      i = screens.reduce((best, s, j) =>
+        Math.abs(s.getBoundingClientRect().top - headPx()) <
+        Math.abs(screens[best].getBoundingClientRect().top - headPx()) ? j : best, 0);
+    }
+    return i;
+  };
+
+  if (screens.length) addEventListener('wheel', e => {
+    if (!snapMQ.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaY) < 4) return;
+    if (e.target.closest('#skin')) { e.preventDefault(); return; }
+    if (inScrollable(e.target, e.deltaY)) return;
+
+    const idx = currentScreen();
+    const dir = e.deltaY > 0 ? 1 : -1;
+    const cur = screens[idx];
+    if (!cur) return;
+
+    const r = cur.getBoundingClientRect();
+    if (dir > 0 && r.bottom > innerHeight + 2) return;
+    if (dir < 0 && r.top < headPx() - 2) return;
+
+    e.preventDefault();
+    if (wheelLock) return;
+
+    const next = Math.max(0, Math.min(screens.length - 1, idx + dir));
+    if (next === idx) return;
+
+    wheelLock = true;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelLock = false; }, 680);
+
+    const top = screens[next].getBoundingClientRect().top + scrollY - headPx();
+    scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+  }, { passive: false });})();
